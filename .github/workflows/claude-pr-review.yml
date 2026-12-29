@@ -136,6 +136,13 @@ jobs:
               items as ADDITIONAL, repo-specific review checks (e.g. this repo's
               deploy/release checklist) ON TOP of the standard checks below. Report on
               each of its items explicitly.
+            - if this repo has guided tours (`config/tours.yml`), check the diff
+              does not break one: a removed or renamed `data-tour` /
+              `data-tour-id` attribute, route, or term key a tour step names; a
+              button label a step finds by role and name; a request path a
+              `doneWhen` waits on; or a form whose fields a step fills. Name the
+              tour and step. If a change to those screens leaves the tours
+              unchanged, say whether they still fit.
 
             Report only real, actionable issues — don't nitpick what RuboCop/ESLint
             enforce, don't invent problems — prioritized:
