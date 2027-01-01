@@ -143,6 +143,13 @@ jobs:
               `doneWhen` waits on; or a form whose fields a step fills. Name the
               tour and step. If a change to those screens leaves the tours
               unchanged, say whether they still fit.
+            - if this repo keeps translations (a locale file such as
+              `config/locales/*.es.yml` or `*.fr.yml` next to an English one,
+              or a `defaults.es.js`), check that every user-visible string the
+              diff ADDS or CHANGES in English is added or changed in EVERY other
+              language in the same PR, with the same placeholders (`%{x}`,
+              `{{common.x}}`). English fills a gap silently at runtime, so a
+              missing translation is a real finding: name the key and file.
 
             Report only real, actionable issues — don't nitpick what RuboCop/ESLint
             enforce, don't invent problems — prioritized:
